@@ -4,10 +4,14 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 require("dotenv").config();
 
+const authRoutes = require("./routes/auth");
+
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+
+app.use("/api/auth", authRoutes);
 
 app.get("/", (req, res) => {
   res.json({
@@ -31,14 +35,14 @@ async function startServer() {
       await mongoose.connect(process.env.MONGODB_URI);
       console.log("MongoDB connected");
     } else {
-      console.log("MongoDB URI not configured yet");
+      console.log("MongoDB URI not configured");
     }
 
     app.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);
     });
   } catch (error) {
-    console.error("Server startup error:", error.message);
+    console.error("Server error:", error.message);
     process.exit(1);
   }
 }
